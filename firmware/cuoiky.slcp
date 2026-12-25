@@ -1,0 +1,121 @@
+# Silicon Labs Project Configuration Tools: slcp, v0, Component selection file.
+project_name: cuoiky
+label: cuoiky
+description: |
+  Read DHT20 temperature/humidity, display on VCOM and LCD, and advertise over BLE.
+category: Bluetooth Examples
+filter:
+- name: Device Type
+  value: [SoC]
+- name: Project Difficulty
+  value: [Beginner]
+- name: Wireless Technology
+  value: [Bluetooth]
+package: Bluetooth
+quality: production
+readme:
+- {path: readme.md}
+- {path: readme.md}
+source:
+- {path: main.c}
+- {path: app.c}
+- {path: UART/sensor_uart.c}
+- {path: BLE/custom_adv.c}
+- {path: DHT20/dht20.c}
+- {path: BME280/BME280.c}
+- {path: DHT20/i2c.c}
+- {path: LCD/app_lcd.c}
+- {path: LCD/lcd.c}
+- {path: LCD/lcd_spi.c}
+- {path: LCD/lcd_display.c}
+- {path: LCD/dmd_memlcd.c}
+- {path: LCD/glib.c}
+- {path: LCD/glib_bitmap.c}
+- {path: LCD/glib_circle.c}
+- {path: LCD/glib_line.c}
+- {path: LCD/glib_polygon.c}
+- {path: LCD/glib_rectangle.c}
+- {path: LCD/glib_string.c}
+- {path: LCD/glib_font_narrow_6x8.c}
+- {path: LCD/glib_font_normal_8x8.c}
+- {path: LCD/glib_font_number_16x20.c}
+- {path: LCD/bmp.c}
+tag: ['hardware:rf:band:2400']
+include:
+- path: .
+  file_list:
+  - {path: app.h}
+- path: DHT20
+  file_list:
+  - {path: dht20.h}
+  - {path: i2c.h}
+- path: BME280
+  file_list:
+  - {path: BME280.h}
+- path: LCD
+  file_list:
+  - {path: app_lcd.h}
+  - {path: lcd.h}
+  - {path: lcd_spi.h}
+  - {path: lcd_display.h}
+  - {path: lcd_usart_config.h}
+  - {path: dmd.h}
+  - {path: glib.h}
+  - {path: glib_color.h}
+  - {path: glib_config.h}
+  - {path: em_types.h}
+  - {path: bmp.h}
+  - {path: bmp_conf.h}
+- path: BLE
+  file_list:
+  - {path: custom_adv.h}
+- path: UART
+  file_list:
+  - {path: sensor_uart.h}
+  - {path: uart_frame.h}
+sdk: {id: simplicity_sdk, version: 2024.6.2}
+toolchain_settings: []
+component:
+- {id: EFR32MG21A020F1024IM32}
+- {id: app_assert}
+- {id: app_log}
+- {id: app_timer}
+- {id: bluetooth_feature_connection}
+- {id: bluetooth_feature_gatt}
+- {id: bluetooth_feature_gatt_server}
+- {id: bluetooth_feature_legacy_advertiser}
+- {id: bluetooth_feature_legacy_scanner}
+- {id: bluetooth_feature_sm}
+- {id: bluetooth_feature_system}
+- {id: bluetooth_stack}
+- {id: bootloader_interface}
+- {id: brd4180b}
+- {id: bt_post_build}
+- {id: clock_manager}
+- {id: device_init}
+- {id: gatt_configuration}
+- {id: gatt_service_device_information}
+- instance: [inst]
+  id: i2cspm
+- {id: in_place_ota_dfu}
+- instance: [vcom]
+  id: iostream_usart
+- {id: mpu}
+- {id: rail_util_pti}
+- {id: sl_system}
+other_file:
+- {path: image/readme_img0.png}
+- {path: image/readme_img1.png}
+- {path: image/readme_img2.png}
+- {path: image/readme_img3.png}
+- {path: image/readme_img4.png}
+configuration:
+- {name: SL_STACK_SIZE, value: '2752'}
+- condition: [psa_crypto]
+  name: SL_PSA_KEY_USER_SLOT_COUNT
+  value: '0'
+ui_hints:
+  highlight:
+  - {path: config/btconf/gatt_configuration.btconf}
+  - {path: readme.md, focus: true}
+
